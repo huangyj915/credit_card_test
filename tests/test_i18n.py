@@ -139,7 +139,7 @@ def test_app_functional_under_different_browser_locales(
     resp = home.select_preset("travel")
     assert resp.status == 200
 
-    expect(home.total_spend_display).to_contain_text("58,000")
+    expect(home.total_spend_display).to_contain_text("59,500")
     expect(home.recommend_cards.first).to_be_visible()
 
     home.switch_tab("matrix")
@@ -211,12 +211,12 @@ def test_english_i18n_switch_and_translations(
     assert not untranslated, f"Untranslated CJK text in English UI chrome: {untranslated}"
 
     channel_texts = pg.locator("#channelsList .channel-meta").all_inner_texts()
-    assert len(channel_texts) == 10
+    assert len(channel_texts) == 11
     cjk_channels = [t for t in channel_texts if CJK_RE.search(t)]
     assert not cjk_channels, f"Untranslated channels in English mode: {cjk_channels}"
 
     home.select_preset("travel")
-    expect(home.total_spend_display).to_have_text("NT$ 58,000")
+    expect(home.total_spend_display).to_have_text("NT$ 59,500")
 
     rec_text = home.tab_panel("recommend").inner_text()
     cjk_rec_lines = [line.strip() for line in rec_text.splitlines() if CJK_RE.search(line)]
@@ -239,7 +239,7 @@ def test_english_i18n_switch_and_translations(
 
     # Language persistence in localStorage across reload
     pg.reload(wait_until="domcontentloaded")
-    expect(home.channel_inputs).to_have_count(10)
+    expect(home.channel_inputs).to_have_count(11)
     expect(home.html).to_have_attribute("lang", re.compile(r"^en", re.I))
     assert not CJK_RE.search(home.h1.inner_text()), "English selection did not persist after reload"
 

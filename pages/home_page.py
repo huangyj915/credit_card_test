@@ -78,7 +78,7 @@ class HomePage:
 
     def goto_and_wait_ready(self, url: str) -> None:
         self.page.goto(url, wait_until="domcontentloaded")
-        expect(self.channel_inputs).to_have_count(10)
+        expect(self.channel_inputs).to_have_count(11)
         expect(self.recommend_cards.first).to_be_visible()
 
     def select_preset(self, preset_key: str):

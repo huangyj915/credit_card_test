@@ -53,7 +53,7 @@ def _oracle_card_calc(card: dict, spending: dict[str, float]) -> dict:
                 continue
             base_rate = (
                 0.0
-                if ch_code == "convenience_store"
+                if ch_code in ("convenience_store", "utilities")
                 else (
                     card["base_rate_foreign"]
                     if ch_code == "overseas"
@@ -252,7 +252,7 @@ def test_cap_overflow_and_min_spend_boundary_behavior(base_url: str) -> None:
             cap = r.get("monthly_cap_ntd") or 0
             base = (
                 0.0
-                if r["channel_code"] == "convenience_store"
+                if r["channel_code"] in ("convenience_store", "utilities")
                 else (c["base_rate_foreign"] if r["channel_code"] == "overseas" else c["base_rate_domestic"])
             )
             if cap >= 200 and r["rate"] > base and not r.get("min_spend_ntd") and not r.get("plan_name"):
@@ -270,7 +270,7 @@ def test_cap_overflow_and_min_spend_boundary_behavior(base_url: str) -> None:
     cap_applies_to = target_rule.get("cap_applies_to") or "total"
     base = (
         0.0
-        if ch == "convenience_store"
+        if ch in ("convenience_store", "utilities")
         else (target["base_rate_foreign"] if ch == "overseas" else target["base_rate_domestic"])
     )
 
@@ -344,6 +344,8 @@ def test_ui_displays_exact_api_recommendation_values(page: Page, base_url: str) 
 
     if api_data.get("combo"):
         combo_ntd = f"NT$ {round(api_data['combo']['total_reward_ntd']):,}"
+        page.locator('.rec-subtab-btn[data-rec-tab="combo"]').click()
+        expect(page.locator("#comboSection")).to_be_visible()
         expect(page.locator("#comboSection .combo-gain")).to_contain_text(combo_ntd)
 
 

@@ -75,7 +75,7 @@ def test_ui_displayed_rates_match_api_cards_source_of_truth(
                 if matching
                 else (
                     0.0
-                    if ch["code"] == "convenience_store"
+                    if ch["code"] in ("convenience_store", "utilities")
                     else (
                         card["base_rate_foreign"]
                         if ch["code"] == "overseas"

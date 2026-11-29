@@ -14,8 +14,8 @@ def test_initial_load_applies_default_office_preset(page: Page, base_url: str) -
     home = HomePage(page)
     home.goto_and_wait_ready(base_url)
 
-    expect(home.channel_inputs).to_have_count(10)
-    expect(home.total_spend_display).to_have_text("NT$ 26,000")
+    expect(home.channel_inputs).to_have_count(11)
+    expect(home.total_spend_display).to_have_text("NT$ 27,500")
     expect(home.recommend_cards.first).to_be_visible()
     expect(home.recommend_cards.first).to_have_class(re.compile(r"top-rank"))
     expect(home.recommend_cards.first.locator("details")).to_have_attribute("open", "")
@@ -26,9 +26,9 @@ def test_initial_load_applies_default_office_preset(page: Page, base_url: str) -
 @pytest.mark.parametrize(
     ("preset_key", "expected_total"),
     [
-        ("office", "NT$ 26,000"),
-        ("travel", "NT$ 58,000"),
-        ("commuter", "NT$ 27,000"),
+        ("office", "NT$ 27,500"),
+        ("travel", "NT$ 59,500"),
+        ("commuter", "NT$ 29,000"),
     ],
 )
 def test_presets_update_inputs_and_recommendations(
@@ -101,7 +101,7 @@ def test_matrix_tab_renders_cards_and_channels(page: Page, base_url: str) -> Non
     home.goto_and_wait_ready(base_url)
 
     home.switch_tab("matrix")
-    expect(matrix.headers).to_have_count(11)
+    expect(matrix.headers).to_have_count(12)
     expect(matrix.rows.first).to_be_visible()
     expect(matrix.high_rate_cells.first).to_be_visible()
 
@@ -168,8 +168,8 @@ def test_channel_input_enforces_digit_limit_and_blocks_non_numeric(
     home = HomePage(page)
     home.goto_and_wait_ready(base_url)
 
-    expect(home.channel_inputs).to_have_count(10)
-    for idx in range(10):
+    expect(home.channel_inputs).to_have_count(11)
+    for idx in range(11):
         expect(home.channel_inputs.nth(idx)).to_have_attribute("maxlength", "7")
         expect(home.channel_inputs.nth(idx)).to_have_attribute("max", "9999999")
 
@@ -261,7 +261,8 @@ def test_wallet_custom_card_remove_even_with_null_id(page: Page, base_url: str) 
             ]));
         }"""
     )
-    home.goto_and_wait_ready(base_url)
+    page.goto(base_url, wait_until="domcontentloaded")
+    expect(page.locator("#walletSection")).to_be_visible()
 
     page.locator('#customCardsTabBtn').click()
     item = page.locator("#userCustomCardsList .user-custom-card-item")
@@ -274,3 +275,69 @@ def test_wallet_custom_card_remove_even_with_null_id(page: Page, base_url: str) 
     expect(page.locator("#userCustomCardsList .user-custom-card-item")).to_have_count(0)
     stored = page.evaluate('() => JSON.parse(window.localStorage.getItem("cc_custom_cards") || "[]")')
     assert stored == [], f"Expected cc_custom_cards to be empty after removal, got {stored}"
+
+
+@pytest.mark.functional
+def test_recommend_three_way_subtabs_and_mobile_layout(page: Page, base_url: str) -> None:
+    """Recommendations tab splits cleanly into Wallet / Combo / Single sub-tabs with 0px mobile overflow."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    home = HomePage(page)
+    home.goto_and_wait_ready(base_url)
+
+    # Without owned cards, defaults to Single-Card Ranking sub-tab
+    expect(page.locator('#rec-panel-single')).to_be_visible()
+    expect(page.locator('#rec-panel-combo')).to_be_hidden()
+    expect(page.locator('#rec-panel-wallet')).to_be_hidden()
+
+    # Switch to Multi-Card Combo sub-tab
+    page.locator('.rec-subtab-btn[data-rec-tab="combo"]').click()
+    expect(page.locator('#rec-panel-combo')).to_be_visible()
+    expect(page.locator('#comboSection')).to_be_visible()
+    expect(page.locator('#rec-panel-single')).to_be_hidden()
+    assert home.horizontal_overflow_px() == 0
+
+    # Switch to Wallet sub-tab (no owned cards -> friendly CTA prompt)
+    page.locator('.rec-subtab-btn[data-rec-tab="wallet"]').click()
+    expect(page.locator('#rec-panel-wallet')).to_be_visible()
+    expect(page.locator('#walletEmptyPrompt')).to_be_visible()
+    assert home.horizontal_overflow_px() == 0
+
+    # Select an owned card in My Wallet and return via "查看錢包推薦 →"
+    page.locator('#walletEmptyCtaBtn').click()
+    with page.expect_response(is_recommend_post):
+        page.locator('#ownedBankCardsPicker .owned-card-chip').first.click()
+    page.locator('#goToWalletResultsBtn').click()
+    expect(page.locator('#rec-panel-wallet')).to_be_visible()
+    expect(page.locator('#walletSection')).to_be_visible()
+    expect(page.locator('#walletEmptyPrompt')).to_be_hidden()
+    assert home.horizontal_overflow_px() == 0
+
+
+@pytest.mark.functional
+def test_merchant_checkout_search_and_mobile_layout(page: Page, base_url: str) -> None:
+    """Instant merchant checkout advisor works on mobile 390x844 with 0px overflow and bilingual support."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    home = HomePage(page)
+    home.goto_and_wait_ready(base_url)
+
+    home.switch_tab("merchant")
+    expect(page.locator("#merchantFeaturedChips .merchant-chip").first).to_be_visible()
+
+    page.locator("#merchantSearchInput").fill("藏壽司")
+    page.locator("#merchantAmountInput").fill("1200")
+    with page.expect_response(lambda r: "/api/merchants/recommend" in r.url and r.request.method == "POST"):
+        page.locator("#merchantSearchBtn").click()
+
+    expect(page.locator("#merchantResult .merchant-summary-box")).to_contain_text("藏壽司")
+    expect(page.locator("#merchantResult .merchant-pick-card").first).to_be_visible()
+    expect(page.locator("#merchantResult .merchant-verify-pill.is-whitelist").first).to_be_visible()
+    assert home.horizontal_overflow_px() == 0
+
+    # Switch to English and verify merchant tab & results render without CJK leaks
+    en_btn = page.locator('.lang-btn[data-lang="en"]')
+    with page.expect_response(lambda r: "/api/merchants/recommend" in r.url and r.request.method == "POST"):
+        en_btn.click()
+    expect(page.locator("#merchantResult .merchant-summary-box")).to_contain_text("Kura Sushi")
+    en_result_text = page.locator("#merchantResult").inner_text()
+    assert not re.search(r"[\u4e00-\u9fff]", en_result_text), f"CJK leak in English merchant result: {en_result_text[:200]}"
+    assert home.horizontal_overflow_px() == 0

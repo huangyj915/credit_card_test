@@ -43,6 +43,7 @@ def test_get_channels_catalog(base_url: str) -> None:
         "transport",
         "travel",
         "overseas",
+        "utilities",
         "general",
     }
     assert expected_codes.issubset(codes)
