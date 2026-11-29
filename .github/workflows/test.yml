@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: huangyj915/credit_card_recommend
+          ssh-key: ${{ secrets.TARGET_APP_DEPLOY_KEY }}
           path: target-app
 
       - name: Set up Python
@@ -67,7 +68,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p test-suite/reports
-          git clone --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" gh-pages-prev 2>/dev/null || true
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages-prev 2>/dev/null || true
           if [ -f gh-pages-prev/test-history-summary.xlsx ]; then
             cp gh-pages-prev/test-history-summary.xlsx test-suite/reports/test-history-summary.xlsx
           fi
@@ -140,12 +141,15 @@ jobs:
       contents: write
     steps:
       - name: Download latest report artifact
+        id: download_report
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: test-reports-${{ github.run_number }}
           path: pages-dist
 
       - name: Publish HTML & Excel dashboard to GitHub Pages (gh-pages)
+        if: steps.download_report.outcome == 'success'
         continue-on-error: true
         uses: peaceiris/actions-gh-pages@v4
         with:
