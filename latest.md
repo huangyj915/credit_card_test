@@ -1,11 +1,11 @@
-# 自動化測試報告 (2026-12-06 08:37:41)
+# 自動化測試報告 (2026-12-07 09:32:49)
 
 ## 測試摘要
 
 - **結果**：`FAIL`
 - **目標網址**：`http://127.0.0.1:8000`
 - **強制英語 i18n (`--require-en`)**：`False`
-- **測試時間**：2026-12-06 08:37:41 ~ 08:39:54（總耗時 132.23s）
+- **測試時間**：2026-12-07 09:32:49 ~ 09:34:50（總耗時 121.12s）
 - **測試總數**：2 項｜✅ Passed: 1｜❌ Failed: 1｜⚠️ Error: 0｜⏭️ Skipped: 0
 
 ## 待修復 Issue 清單（開發端 Action Items）
@@ -26,8 +26,8 @@
 
 | TC ID | Priority | 分類 | 測試案例名稱 | 結果 | 耗時 (s) | 錯誤原因 | 根本原因 |
 |---|---|---|---|---|---:|---|---|
-| TC-SYNC-001 | P0 | Official Sync | 網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查 | ✅ PASSED | 6.73 | - | - |
-| TC-SYNC-002 | P1 | Official Sync | 網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性） | ❌ FAILED | 108.51 | E   AssertionError: Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca | 功能或資料預期不符 (Assertion / Runtime Failure) |
+| TC-SYNC-001 | P0 | Official Sync | 網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查 | ✅ PASSED | 6.34 | - | - |
+| TC-SYNC-002 | P1 | Official Sync | 網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性） | ❌ FAILED | 106.58 | E   AssertionError: Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca | 功能或資料預期不符 (Assertion / Runtime Failure) |
 
 ## 失敗 / 錯誤 / 略過原始細節
 
