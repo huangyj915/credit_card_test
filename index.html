@@ -37,7 +37,7 @@
       <div>
         <h1 style="margin:0 0 6px;">Credit Card Recommender — Automated Test Report</h1>
         <div style="font-size:13px;color:#475569;">
-          Target: <code>http://127.0.0.1:8000</code> | Executed: 2026-12-14 15:21:36 (108.76s) | <code>--require-en=False</code>
+          Target: <code>http://127.0.0.1:8000</code> | Executed: 2026-12-15 20:05:03 (119.38s) | <code>--require-en=False</code>
         </div>
       </div>
       <span class="badge badge-fail">FAIL</span>
@@ -59,7 +59,7 @@
 
     <div class="panel">
       <h2 style="margin-top:0;">Open Dev Issues</h2>
-      <table><thead><tr><th>Issue ID</th><th>Priority</th><th>Owner</th><th>Fail Rate</th><th>What to Fix</th><th>Root Cause</th><th>Fix Guide</th><th>TC IDs</th></tr></thead><tbody><tr><td>ISSUE-001</td><td><span class='pill prio-p1'>P1</span></td><td>開發端 (待確認)</td><td><span class='pill st-failed'>1/2 (50.0%)</span></td><td><strong>test_displayed_card_rates_match_official_bank_websites 執行失敗</strong><br><small>tests/test_official_rate_sync.py</small></td><td>功能或資料預期不符 (Assertion / Runtime Failure)</td><td>請開發端依錯誤訊息與測試步驟重現排查。</td><td><code>TC-SYNC-002</code></td></tr></tbody></table>
+      <table><thead><tr><th>Issue ID</th><th>Priority</th><th>Owner</th><th>Fail Rate</th><th>What to Fix</th><th>Root Cause</th><th>Fix Guide</th><th>TC IDs</th></tr></thead><tbody><tr><td>ISSUE-001</td><td><span class='pill prio-p1'>P1</span></td><td>開發端 (Seed Data / Scraper)</td><td><span class='pill st-failed'>1/2 (50.0%)</span></td><td><strong>網站顯示回饋率或官網來源連結與銀行官網現況不吻合</strong><br><small>SQLite cards.official_url &amp; card_rules.rate</small></td><td>資料同步與來源連結缺陷 (Outdated Seed Data / Broken Official URL)</td><td>1) 修正 404/錯誤之 official_url；2) 依銀行官網最新公告更新過時回饋率並定期排程重爬。</td><td><code>TC-SYNC-002</code></td></tr></tbody></table>
     </div>
 
     <div class="panel">
@@ -74,7 +74,7 @@
       <h2 style="margin-top:0;">Test Cases (2)</h2>
       <table>
         <thead><tr><th>TC ID</th><th>Priority</th><th>Category</th><th>Title</th><th>Status</th><th>Duration</th><th>Error Reason</th></tr></thead>
-        <tbody><tr><td><code>TC-SYNC-001</code></td><td><span class='pill prio-p0'>P0</span></td><td>Official Sync</td><td>網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查</td><td><span class='pill st-passed'>PASSED</span></td><td>3.59s</td><td>-</td></tr><tr><td><code>TC-SYNC-002</code></td><td><span class='pill prio-p1'>P1</span></td><td>Official Sync</td><td>網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性）</td><td><span class='pill st-failed'>FAILED</span></td><td>103.99s</td><td>E   AssertionError: Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca</td></tr></tbody>
+        <tbody><tr><td><code>TC-SYNC-001</code></td><td><span class='pill prio-p0'>P0</span></td><td>Official Sync</td><td>網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查</td><td><span class='pill st-passed'>PASSED</span></td><td>5.32s</td><td>-</td></tr><tr><td><code>TC-SYNC-002</code></td><td><span class='pill prio-p1'>P1</span></td><td>Official Sync</td><td>網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性）</td><td><span class='pill st-failed'>FAILED</span></td><td>106.29s</td><td>網站部分卡片顯示之回饋率或官網連結與實際銀行官網不符（含 404/錯誤頁與過時利率）</td></tr></tbody>
       </table>
     </div>
   </div>
