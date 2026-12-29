@@ -1,11 +1,11 @@
-# 自動化測試報告 (2026-12-28 07:49:47)
+# 自動化測試報告 (2026-12-29 07:56:11)
 
 ## 測試摘要
 
 - **結果**：`FAIL`
 - **目標網址**：`http://127.0.0.1:8000`
 - **強制英語 i18n (`--require-en`)**：`False`
-- **測試時間**：2026-12-28 07:49:47 ~ 07:52:06（總耗時 138.89s）
+- **測試時間**：2026-12-29 07:56:11 ~ 07:58:25（總耗時 133.83s）
 - **測試總數**：2 項｜✅ Passed: 1｜❌ Failed: 1｜⚠️ Error: 0｜⏭️ Skipped: 0
 
 ## 待修復 Issue 清單（開發端 Action Items）
@@ -26,8 +26,8 @@
 
 | TC ID | Priority | 分類 | 測試案例名稱 | 結果 | 耗時 (s) | 錯誤原因 | 根本原因 |
 |---|---|---|---|---|---:|---|---|
-| TC-SYNC-001 | P0 | Official Sync | 網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查 | ✅ PASSED | 5.88 | - | - |
-| TC-SYNC-002 | P1 | Official Sync | 網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性） | ❌ FAILED | 122.60 | 網站部分卡片顯示之回饋率或官網連結與實際銀行官網不符（含 404/錯誤頁與過時利率） | 資料同步與來源連結缺陷 (Outdated Seed Data / Broken Official URL) |
+| TC-SYNC-001 | P0 | Official Sync | 網站比較表顯示回饋率與後端 /api/cards 資料一致性檢查 | ✅ PASSED | 6.85 | - | - |
+| TC-SYNC-002 | P1 | Official Sync | 網站卡片回饋率與銀行官網實際公告比對（含官網連結有效性） | ❌ FAILED | 117.48 | 網站部分卡片顯示之回饋率或官網連結與實際銀行官網不符（含 404/錯誤頁與過時利率） | 資料同步與來源連結缺陷 (Outdated Seed Data / Broken Official URL) |
 
 ## 失敗 / 錯誤 / 略過原始細節
 
@@ -40,6 +40,6 @@
 ```text
 tests/test_official_rate_sync.py:215: in test_displayed_card_rates_match_official_bank_websites
     assert not problems, " | ".join(problems)
-E   AssertionError: Dead/broken official_url: cathay-cube (HTTP=403, len=284, snippet='安全驗證 Security Check 為保護您的帳戶安全，請完成下方驗證，完成', url=https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/); dbs-eco (HTTP=403, len=687, snippet='Sorry, you have been blocked You are una', url=https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html) | Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca
-E   assert not ["Dead/broken official_url: cathay-cube (HTTP=403, len=284, snippet='安全驗證 Security Check 為保護您的帳戶安全，請完成下方驗證，完成', url=https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/); dbs-eco (HTTP=403, len=687, snippet='Sorry, you have been blocked You are una', url=https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html)", 'Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca']
+E   AssertionError: Dead/broken official_url: cathay-cube (HTTP=403, len=282, snippet='安全驗證 Security Check 為保護您的帳戶安全，請完成下方驗證，完成', url=https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/); dbs-eco (HTTP=403, len=687, snippet='Sorry, you have been blocked You are una', url=https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html) | Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca
+E   assert not ["Dead/broken official_url: cathay-cube (HTTP=403, len=282, snippet='安全驗證 Security Check 為保護您的帳戶安全，請完成下方驗證，完成', url=https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/); dbs-eco (HTTP=403, len=687, snippet='Sorry, you have been blocked You are una', url=https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html)", 'Unreachable/no-rate official pages: ubot-jihe: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-linepoint: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-green: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca; ubot-m: fetch error Page.goto: net::ERR_CONNECTION_REFUSED at https://card.ubot.com.tw/CardDetail/ca']
 ```
